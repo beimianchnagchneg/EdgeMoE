@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-EdgeMoE runs Qwen3.5-35B-A3B and Qwen4-35B-A3B on the **Jetson Orin NX SUPER 16 GB**. It keeps routed expert weights on an NVMe SSD, reads selected experts into an 8 GiB cache, and runs the expert FFN on the GPU.
+EdgeMoE runs Qwen3.5-35B-A3B and Qwen4-35B-A3B on the **Jetson Orin NX SUPER 16 GB**. It keeps routed expert weights on an NVMe SSD, reads selected experts into an 8 GiB cache, and runs the expert FFN on the GPU. With a 128-token prompt in 40 W mode, Qwen3.5 measured **2.197 s** to first token and **13.74 tok/s** in single-stream decode. Qwen4 measured **1.939 s** and **11.75 tok/s**.
 
 `main` provides both model launchers. `qwen3.5-final` contains the dedicated Qwen3.5 release, and `edge-moe-qwen4` contains the Qwen4 adaptation.
 
