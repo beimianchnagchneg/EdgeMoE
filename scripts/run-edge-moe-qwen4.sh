@@ -25,7 +25,7 @@ export EDGE_MOE_PREFILL_BUDGET=8 EDGE_MOE_DECODE_BUDGET=1 EDGE_MOE_PREFILL_RETAI
 export EDGE_MOE_READY_FIRST=1 EDGE_MOE_READY_FIRST_MIN_TOKENS=128
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 unset EDGE_MOE_PRELOAD_FILE EDGE_MOE_DOWN_N8
-preload=${QWEN4_PRELOAD_FILE-"$repo/src/edge-moe/qwen4-preload.txt"}
+preload=${QWEN4_PRELOAD_FILE-"$repo/runtime/llama.cpp/src/edge-moe/qwen4-preload.txt"}
 if [[ -n $preload ]]; then
     export EDGE_MOE_PRELOAD_FILE="$preload"
 fi

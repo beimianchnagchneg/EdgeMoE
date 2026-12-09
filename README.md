@@ -1,5 +1,7 @@
 # EdgeMoE
 
+**简体中文** · [English](README.en.md)
+
 EdgeMoE 基于 llama.cpp，在 **Jetson Orin NX SUPER 16 GB** 上运行 Qwen3.5-35B-A3B 和 Qwen4-35B-A3B。模型的路由专家权重放在 NVMe SSD 上，运行时按需读入 8 GiB 专家缓存，由 GPU 执行 FFN。在 40 W 模式下，128 token 输入的板端实测中，Qwen3.5 的首 token 耗时为 **2.197 秒**，单流解码为 **13.74 tok/s**。Qwen4 分别为 **1.939 秒**和 **11.75 tok/s**。
 
 `main` 提供两个模型的入口，`qwen3.5-final` 保存 Qwen3.5 专用版本，`edge-moe-qwen4` 标记本次 Qwen4 适配版本。
@@ -68,11 +70,12 @@ printf '%s\n' 'The capital of France is' | ./scripts/run-edge-moe-qwen4.sh 16
 
 | 路径 | 内容 |
 |---|---|
-| [src/edge-moe](src/edge-moe) | 专家文件格式、直接 I/O、缓存和 slot 管理、前瞻预取、分组调度及文本驱动 |
-| [src/llama-graph.cpp](src/llama-graph.cpp) | 将真实路由、下一层的预测路由及专家 FFN 接入 ggml 图 |
-| [ggml/src/ggml-cuda](ggml/src/ggml-cuda) | 分组 prefill 与 W4A16 decode 的 CUDA 内核 |
+| [scripts](scripts) | EdgeMoE 启动入口 |
+| [src/edge-moe](runtime/llama.cpp/src/edge-moe) | 专家文件格式、直接 I/O、缓存和 slot 管理、前瞻预取、分组调度及文本驱动 |
+| [src/llama-graph.cpp](runtime/llama.cpp/src/llama-graph.cpp) | 将真实路由、下一层的预测路由及专家 FFN 接入 ggml 图 |
+| [ggml/src/ggml-cuda](runtime/llama.cpp/ggml/src/ggml-cuda) | 分组 prefill 与 W4A16 decode 的 CUDA 内核 |
 | [docs/edge-moe-qwen4.md](docs/edge-moe-qwen4.md) | Qwen4 的 n-gram 加载、专家预热标定与板端验证 |
 
 ## 上游与许可
 
-项目基于 [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp/commit/e6443bd7eb970d940b0669cd9ea0d82d91d620a1)。上游使用说明见 [llama.cpp README](README.llama.cpp.md)。仓库保留上游的 [MIT 许可证](LICENSE) 和[第三方许可文件](licenses)。模型权重由使用者按各模型发布方的许可另行获取，专家 pack 由对应权重在本地生成。
+项目基于 [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp/commit/e6443bd7eb970d940b0669cd9ea0d82d91d620a1)。上游使用说明见 [llama.cpp README](runtime/llama.cpp/README.md)。仓库保留上游的 [MIT 许可证](LICENSE) 和[第三方许可文件](runtime/llama.cpp/licenses)。模型权重由使用者按各模型发布方的许可另行获取，专家 pack 由对应权重在本地生成。

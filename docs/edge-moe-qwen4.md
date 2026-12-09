@@ -48,7 +48,7 @@ pack="$dir/Qwen4-35B-A3B-Q4_K_M.experts.pack"
 
 ## 更换专家预热清单
 
-默认清单为 `src/edge-moe/qwen4-preload.txt`。`QWEN4_PRELOAD_FILE=/path/to/manifest` 使用指定清单，`QWEN4_PRELOAD_FILE=''` 可冷启动。以下示例假设每个 `prompt-*.txt` 各有一行代表性提示，至少包含两个 token。每份日志来自一个单独的进程。
+默认清单为 `runtime/llama.cpp/src/edge-moe/qwen4-preload.txt`。`QWEN4_PRELOAD_FILE=/path/to/manifest` 使用指定清单，`QWEN4_PRELOAD_FILE=''` 可冷启动。以下示例假设每个 `prompt-*.txt` 各有一行代表性提示，至少包含两个 token。每份日志来自一个单独的进程。
 
 ```bash
 for input in prompt-*.txt; do
