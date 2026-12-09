@@ -2543,8 +2543,9 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
 
 #ifdef EDGE_MOE_V3
     // EdgeMoE V3: original Router and normalized weights are already built.
-    if (model.arch == LLM_ARCH_QWEN35MOE &&
+    if ((model.arch == LLM_ARCH_QWEN35MOE || model.arch == LLM_ARCH_QWEN4EXP) &&
         up_exps == nullptr && gate_exps == nullptr && down_exps == nullptr) {
+        GGML_ASSERT(hparams.n_layer() == 40 && il >= 0 && il < 40);
         GGML_ASSERT(n_embd == 2048 && n_expert == 256 && n_expert_used == 8);
         GGML_ASSERT(type_op == LLM_FFN_SILU && norm_w);
         GGML_ASSERT(gating_op == LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX);
@@ -2553,7 +2554,7 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
         GGML_ASSERT(sched && backend_cpu);
         const bool v4_lookup = edge_moe::bridge_lookup_active();
         ggml_tensor * next_logits = nullptr;
-        // cur is the current normalized Router input in Qwen35MoE.
+        // Use the same input as the real router, including the Qwen4 FFN hyper-connection mix.
         // Never route into the appended MTP block (main layer count = 40).
         if (v4_lookup && edge_moe::bridge_les_k() && il + 1 < 40) {
             auto * next_gate = model.layers[il + 1].ffn_gate_inp;

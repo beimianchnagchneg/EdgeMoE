@@ -1458,7 +1458,7 @@ struct ggml_tensor * llama_model_loader::create_tensor(
     // ===== EdgeMoE SSD Offloading BEGIN =====
 
     if (edge_moe_enabled() &&
-        get_arch() == LLM_ARCH_QWEN35MOE &&
+        (get_arch() == LLM_ARCH_QWEN35MOE || (get_arch() == LLM_ARCH_QWEN4EXP && tn.bid >= 0 && tn.bid < 40)) &&
         !(flags & TENSOR_SKIP) &&
         edge_moe_is_routed_expert(tn.str())) {
 

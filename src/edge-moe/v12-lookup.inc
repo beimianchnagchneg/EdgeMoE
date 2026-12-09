@@ -26,6 +26,18 @@ void edge_v12_lookup(ggml_tensor * dst, int ith, int /*nth*/, void * opaque) {
         auto start=std::chrono::steady_clock::now();
         const auto* ip=static_cast<const int32_t*>(ids->data);
         auto plan=edge_v12::plan(ip,n);
+        static const bool calibrate_first_batch = [] {
+            const char * value = std::getenv("EDGE_MOE_CALIBRATE_FIRST_BATCH");
+            return value && std::strcmp(value, "1") == 0;
+        }();
+        if (calibrate_first_batch && r.stats.calls < NUM_LAYERS) {
+            // Reuse actual top-8 counts before the ready-first path moves the plan.
+            std::ostringstream counts;
+            for (unsigned count : plan.count) {
+                counts << ' ' << count;
+            }
+            std::fprintf(stderr, "[EdgeMoE first-batch counts] %d %d%s\n", ls.layer, n, counts.str().c_str());
+        }
         const bool retain=r.cache.prefill_retention_active();
         if(retain) r.cache.release_prefill_layer(ls.layer);
         r.cache.poll_prefetch();
